@@ -164,5 +164,5 @@
     wishInput.focus();
   });
 
-  WishSky.sound.init();
+  WishSky.init();
 })();

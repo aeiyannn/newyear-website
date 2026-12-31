@@ -33,112 +33,113 @@
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  WishSky.sound.init();
+  WishSky.init().then(function () {
+    var sky = document.getElementById('lantern-sky');
+    var lanterns = WishSky.renderSky(sky);
+    var previewEl = document.getElementById('wish-preview');
+    var previewAuthor = document.getElementById('wish-preview-author');
+    var previewCategory = document.getElementById('wish-preview-category');
+    var previewText = document.getElementById('wish-preview-text');
+    var previewLink = document.getElementById('wish-preview-link');
+    var previewLove = document.getElementById('wish-preview-love');
+    var previewLoves = document.getElementById('wish-preview-loves');
+    var activeBtn = null;
 
-  var sky = document.getElementById('lantern-sky');
-  var lanterns = WishSky.renderSky(sky);
-  var previewEl = document.getElementById('wish-preview');
-  var previewAuthor = document.getElementById('wish-preview-author');
-  var previewCategory = document.getElementById('wish-preview-category');
-  var previewText = document.getElementById('wish-preview-text');
-  var previewLink = document.getElementById('wish-preview-link');
-  var previewLove = document.getElementById('wish-preview-love');
-  var previewLoves = document.getElementById('wish-preview-loves');
-  var activeBtn = null;
+    function showWish(btn) {
+      if (!btn) return;
+      activeBtn = btn;
+      lanterns.forEach(function (el) { el.classList.remove('is-selected'); });
+      btn.classList.add('is-selected');
 
-  function showWish(btn) {
-    if (!btn) return;
-    activeBtn = btn;
-    lanterns.forEach(function (el) { el.classList.remove('is-selected'); });
-    btn.classList.add('is-selected');
+      var id = btn.getAttribute('data-lantern-id');
+      var loved = WishSky.isLoved(id);
+      var loves = (parseInt(btn.getAttribute('data-loves'), 10) || 0) + (loved ? 1 : 0);
 
-    var id = btn.getAttribute('data-lantern-id');
-    var loved = WishSky.isLoved(id);
-    var loves = (parseInt(btn.getAttribute('data-loves'), 10) || 0) + (loved ? 1 : 0);
-
-    previewCategory.textContent = btn.getAttribute('data-category');
-    previewAuthor.textContent = btn.getAttribute('data-author');
-    previewText.textContent = '"' + btn.getAttribute('data-wish') + '"';
-    previewLink.href = 'explore.html?lantern=' + encodeURIComponent(id);
-    previewLoves.textContent = String(loves);
-    previewLove.setAttribute('aria-pressed', String(loved));
-    previewEl.hidden = false;
-  }
-
-  function closePreview() {
-    previewEl.hidden = true;
-    activeBtn = null;
-    lanterns.forEach(function (el) { el.classList.remove('is-selected'); });
-  }
-
-  lanterns.forEach(function (btn) {
-    btn.addEventListener('click', function () { showWish(btn); });
-  });
-
-  document.getElementById('wish-preview-close').addEventListener('click', closePreview);
-  previewLove.addEventListener('click', function () {
-    if (!activeBtn) return;
-    var id = activeBtn.getAttribute('data-lantern-id');
-    var loved = WishSky.toggleLove(id);
-    var loves = (parseInt(activeBtn.getAttribute('data-loves'), 10) || 0) + (loved ? 1 : 0);
-    previewLoves.textContent = String(loves);
-    previewLove.setAttribute('aria-pressed', String(loved));
-  });
-
-  var modal = document.getElementById('release-modal');
-  var wishInput = document.getElementById('wish-input');
-  var authorInput = document.getElementById('author-input');
-  var form = document.getElementById('wish-form');
-  var countEl = document.getElementById('wishes-count');
-
-  function openModal() {
-    modal.hidden = false;
-    wishInput.focus();
-  }
-  function closeModal() {
-    modal.hidden = true;
-  }
-
-  document.getElementById('release-cta').addEventListener('click', openModal);
-  document.getElementById('modal-close').addEventListener('click', closeModal);
-  document.getElementById('modal-cancel').addEventListener('click', closeModal);
-  modal.addEventListener('click', function (e) {
-    if (e.target === modal) closeModal();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      closeModal();
-      closePreview();
+      previewCategory.textContent = btn.getAttribute('data-category');
+      previewAuthor.textContent = btn.getAttribute('data-author');
+      previewText.textContent = '"' + btn.getAttribute('data-wish') + '"';
+      previewLink.href = 'explore.html?lantern=' + encodeURIComponent(id);
+      previewLoves.textContent = String(loves);
+      previewLove.setAttribute('aria-pressed', String(loved));
+      previewEl.hidden = false;
     }
-  });
 
-  countEl.textContent = WishSky.getWishCount().toLocaleString('en-US');
+    function closePreview() {
+      previewEl.hidden = true;
+      activeBtn = null;
+      lanterns.forEach(function (el) { el.classList.remove('is-selected'); });
+    }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var text = wishInput.value.trim();
-    if (!text) return;
+    function bindLanterns() {
+      lanterns.forEach(function (btn) {
+        btn.addEventListener('click', function () { showWish(btn); });
+      });
+    }
+    bindLanterns();
 
-    var author = authorInput.value.trim() || 'Anonymous';
-    var wish = WishSky.addWish({
-      wish: text,
-      author: author,
-      category: 'Peace',
-      color: 'amber',
-      shape: 'classic'
+    document.getElementById('wish-preview-close').addEventListener('click', closePreview);
+    previewLove.addEventListener('click', function () {
+      if (!activeBtn) return;
+      var id = activeBtn.getAttribute('data-lantern-id');
+      var loved = WishSky.toggleLove(id);
+      var loves = (parseInt(activeBtn.getAttribute('data-loves'), 10) || 0) + (loved ? 1 : 0);
+      previewLoves.textContent = String(loves);
+      previewLove.setAttribute('aria-pressed', String(loved));
+    });
+
+    var modal = document.getElementById('release-modal');
+    var wishInput = document.getElementById('wish-input');
+    var authorInput = document.getElementById('author-input');
+    var form = document.getElementById('wish-form');
+    var countEl = document.getElementById('wishes-count');
+
+    function openModal() {
+      modal.hidden = false;
+      wishInput.focus();
+    }
+    function closeModal() {
+      modal.hidden = true;
+    }
+
+    document.getElementById('release-cta').addEventListener('click', openModal);
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-cancel').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeModal();
+        closePreview();
+      }
     });
 
     countEl.textContent = WishSky.getWishCount().toLocaleString('en-US');
-    WishSky.spawnRisingLantern(document.querySelector('.sky-shell'), wish.color, wish.shape);
-    form.reset();
-    closeModal();
 
-    /* Show the newly released lantern in the sky and its preview */
-    lanterns = WishSky.renderSky(sky);
-    lanterns.forEach(function (btn) {
-      btn.addEventListener('click', function () { showWish(btn); });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = wishInput.value.trim();
+      if (!text) return;
+
+      var author = authorInput.value.trim() || 'Anonymous';
+      var wish = WishSky.addWish({
+        wish: text,
+        author: author,
+        category: 'Peace',
+        color: 'amber',
+        shape: 'classic'
+      });
+
+      countEl.textContent = WishSky.getWishCount().toLocaleString('en-US');
+      WishSky.spawnRisingLantern(document.querySelector('.sky-shell'), wish.color, wish.shape);
+      form.reset();
+      closeModal();
+
+      /* Show the newly released lantern in the sky and its preview */
+      lanterns = WishSky.renderSky(sky);
+      bindLanterns();
+      var fresh = lanterns.find(function (b) { return b.getAttribute('data-lantern-id') === wish.id; });
+      showWish(fresh);
     });
-    var fresh = lanterns.find(function (b) { return b.getAttribute('data-lantern-id') === wish.id; });
-    showWish(fresh);
   });
 })();

@@ -8,6 +8,46 @@
   var BASE_WISH_COUNT = 14829;
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
+  /* Shared wish store: server API when served over http(s), localStorage fallback */
+  var wishesCache = null;
+  var apiAvailable = /^https?:$/.test(global.location ? global.location.protocol : '');
+
+  function apiFetch(url, options) {
+    return global.fetch(url, options).then(function (res) {
+      if (!res.ok) throw new Error('api ' + res.status);
+      return res.json();
+    });
+  }
+
+  function postWishRemote(wish) {
+    return apiFetch('/api/wishes', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(wish)
+    });
+  }
+
+  /* One-time migration: push wishes saved in this browser up to the shared store */
+  function migrateLocalWishes(remoteIds) {
+    var local = readJSON(STORE_WISHES, []);
+    if (!Array.isArray(local) || !local.length) return Promise.resolve([]);
+    var missing = local.filter(function (w) {
+      return w && w.id && remoteIds.indexOf(w.id) === -1;
+    });
+    return Promise.all(missing.map(function (w) {
+      return postWishRemote({
+        id: w.id,
+        wish: w.wish,
+        author: w.author,
+        category: w.category,
+        color: w.color,
+        shape: w.shape
+      }).catch(function () { return null; });
+    })).then(function (results) {
+      return results.filter(Boolean);
+    });
+  }
+
   var palettes = {
     amber: { label: 'Warm Amber', top: '#C28413', mid: '#F5B041', bot: '#FFEEDC', aura: '#F5B041', fill: '#F5B041', rim: '#FFD193' },
     gold: { label: 'Champagne Gold', top: '#AD8B5C', mid: '#FFD193', bot: '#FFFBFF', aura: '#FFD193', fill: '#FFD193', rim: '#FFEEDC' },
@@ -113,6 +153,7 @@
   }
 
   function getWishes() {
+    if (wishesCache) return wishesCache;
     var wishes = readJSON(STORE_WISHES, []);
     return Array.isArray(wishes) ? wishes : [];
   }
@@ -128,10 +169,45 @@
       loves: 0,
       createdAt: new Date().toISOString()
     };
-    var wishes = getWishes();
-    wishes.unshift(item);
-    writeJSON(STORE_WISHES, wishes.slice(0, 40));
+    wishesCache = getWishes();
+    wishesCache.unshift(item);
+    wishesCache = wishesCache.slice(0, 500);
+
+    if (apiAvailable) {
+      postWishRemote(item).catch(function () {
+        writeJSON(STORE_WISHES, wishesCache.slice(0, 40));
+      });
+    } else {
+      writeJSON(STORE_WISHES, wishesCache.slice(0, 40));
+    }
     return item;
+  }
+
+  /* Load shared wishes, migrate any local-only wishes, then start ambient sound */
+  function init() {
+    var ready;
+    if (apiAvailable) {
+      ready = apiFetch('/api/wishes').then(function (list) {
+        wishesCache = Array.isArray(list) ? list : [];
+        var remoteIds = wishesCache.map(function (w) { return w.id; });
+        return migrateLocalWishes(remoteIds).then(function (migrated) {
+          if (migrated.length) {
+            wishesCache = migrated.concat(wishesCache).slice(0, 500);
+          }
+          return wishesCache;
+        });
+      }).catch(function () {
+        wishesCache = getWishes();
+        return wishesCache;
+      });
+    } else {
+      ready = Promise.resolve(getWishes());
+    }
+    return ready.then(function (wishes) {
+      wishesCache = wishes || [];
+      sound.init();
+      return wishesCache;
+    });
   }
 
   function getWishById(id) {
@@ -362,6 +438,7 @@
     isLoved: isLoved,
     toggleLove: toggleLove,
     getWishCount: getWishCount,
+    init: init,
     renderSky: renderSky,
     spawnRisingLantern: spawnRisingLantern,
     sound: sound
