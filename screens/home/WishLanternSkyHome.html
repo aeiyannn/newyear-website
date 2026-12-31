@@ -1,0 +1,693 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wish Lantern Sky — Welcome 2027</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-zenith': '#080C1F',
+        'sky-mid': '#14193D',
+        'sky-horizon': '#2A1F52',
+        'lantern-gold': '#FFD193',
+        'lantern-amber': '#F5B041',
+        'lantern-ember': '#E19E30',
+        'star-soft': '#E8E6FF',
+        'light-primary': '#815500',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F5B041',
+        'light-on-primary-container': '#291800',
+        'light-secondary': '#76592F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED6A1',
+        'light-on-secondary-container': '#291800',
+        'light-tertiary': '#00658F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C8E6FF',
+        'light-on-tertiary-container': '#001E2E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FFF8F4',
+        'light-on-background': '#201B13',
+        'light-surface': '#FFF8F4',
+        'light-surface-container-low': '#FEF2E5',
+        'light-surface-container': '#F9ECDF',
+        'light-surface-container-high': '#F3E6D9',
+        'light-on-surface': '#201B13',
+        'light-on-surface-variant': '#514535',
+        'light-outline': '#837563',
+        'light-outline-variant': '#D5C4AF',
+        'dark-primary': '#FFD193',
+        'dark-on-primary': '#442B00',
+        'dark-primary-container': '#F5B041',
+        'dark-on-primary-container': '#291800',
+        'dark-secondary': '#E7C08D',
+        'dark-on-secondary': '#432C05',
+        'dark-secondary-container': '#3B2B4E',
+        'dark-on-secondary-container': '#F2E0CA',
+        'dark-tertiary': '#B2DEFF',
+        'dark-on-tertiary': '#00344C',
+        'dark-tertiary-container': '#1D3659',
+        'dark-on-tertiary-container': '#C8E6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#0A0E24',
+        'dark-on-background': '#F4F1FA',
+        'dark-surface': '#0D122B',
+        'dark-surface-dim': '#080C1F',
+        'dark-surface-bright': '#2A2556',
+        'dark-surface-container-lowest': '#080C1F',
+        'dark-surface-container-low': '#131736',
+        'dark-surface-container': '#1A1E44',
+        'dark-surface-container-high': '#232554',
+        'dark-surface-container-highest': '#2E2B63',
+        'dark-on-surface': '#F4F1FA',
+        'dark-on-surface-variant': '#C7C3DE',
+        'dark-outline': '#8E8AA8',
+        'dark-outline-variant': '#3B3766',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '42px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'lantern-drift': '18000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'lantern-drift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'lantern-drift': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      50% { opacity: 0.95; transform: scale(1.15); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) translateX(0px) rotate(-1deg); }
+      50% { transform: translateY(-16px) translateX(6px) rotate(1.2deg); }
+    }
+
+    @keyframes floatMedium {
+      0%, 100% { transform: translateY(0px) translateX(0px) rotate(1deg); }
+      50% { transform: translateY(-22px) translateX(-8px) rotate(-1.5deg); }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { opacity: 0.85; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.08); }
+    }
+
+    @keyframes riseLantern {
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.95; }
+      100% { transform: translateY(-760px) scale(0.65); opacity: 0; }
+    }
+
+    .star-twinkle {
+      animation: twinkle 5s ease-in-out infinite;
+    }
+    .lantern-float-slow {
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+    .lantern-float-med {
+      animation: floatMedium 7s ease-in-out infinite;
+    }
+    .lantern-flame {
+      animation: flameFlicker 2.8s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .lantern-rising {
+      animation: riseLantern 18s linear forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .star-twinkle, .lantern-float-slow, .lantern-float-med, .lantern-flame, .lantern-rising {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-sky-zenith text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div class="relative min-h-[1024px] w-full overflow-hidden bg-gradient-to-b from-sky-zenith via-sky-mid to-sky-horizon flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Soft Starfield Layer -->
+    <div id="starfield" class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <span class="star-twinkle absolute top-[8%] left-[12%] w-1 h-1 rounded-full bg-star-soft opacity-70" style="animation-delay: 0.2s;"></span>
+      <span class="star-twinkle absolute top-[14%] left-[28%] w-0.5 h-0.5 rounded-full bg-star-soft opacity-50" style="animation-delay: 1.4s;"></span>
+      <span class="star-twinkle absolute top-[6%] left-[47%] w-1 h-1 rounded-full bg-lantern-gold opacity-60" style="animation-delay: 2.1s;"></span>
+      <span class="star-twinkle absolute top-[11%] left-[68%] w-1.5 h-1.5 rounded-full bg-star-soft opacity-75" style="animation-delay: 0.7s;"></span>
+      <span class="star-twinkle absolute top-[19%] left-[84%] w-1 h-1 rounded-full bg-star-soft opacity-60" style="animation-delay: 3.1s;"></span>
+      <span class="star-twinkle absolute top-[24%] left-[8%] w-0.5 h-0.5 rounded-full bg-star-soft opacity-45" style="animation-delay: 1.8s;"></span>
+      <span class="star-twinkle absolute top-[27%] left-[37%] w-1 h-1 rounded-full bg-star-soft opacity-55" style="animation-delay: 2.6s;"></span>
+      <span class="star-twinkle absolute top-[22%] left-[59%] w-0.5 h-0.5 rounded-full bg-lantern-gold opacity-60" style="animation-delay: 0.9s;"></span>
+      <span class="star-twinkle absolute top-[32%] left-[76%] w-1 h-1 rounded-full bg-star-soft opacity-50" style="animation-delay: 3.8s;"></span>
+      <span class="star-twinkle absolute top-[35%] left-[92%] w-0.5 h-0.5 rounded-full bg-star-soft opacity-65" style="animation-delay: 1.1s;"></span>
+      <span class="star-twinkle absolute top-[41%] left-[19%] w-1 h-1 rounded-full bg-star-soft opacity-40" style="animation-delay: 2.9s;"></span>
+      <span class="star-twinkle absolute top-[38%] left-[52%] w-0.5 h-0.5 rounded-full bg-star-soft opacity-50" style="animation-delay: 4.2s;"></span>
+      <span class="star-twinkle absolute top-[46%] left-[88%] w-1 h-1 rounded-full bg-lantern-gold opacity-45" style="animation-delay: 0.5s;"></span>
+      <span class="star-twinkle absolute top-[16%] left-[91%] w-0.5 h-0.5 rounded-full bg-star-soft opacity-55" style="animation-delay: 2.3s;"></span>
+      <span class="star-twinkle absolute top-[5%] left-[81%] w-1 h-1 rounded-full bg-star-soft opacity-70" style="animation-delay: 3.5s;"></span>
+      <span class="star-twinkle absolute top-[52%] left-[6%] w-0.5 h-0.5 rounded-full bg-star-soft opacity-35" style="animation-delay: 1.9s;"></span>
+      <span class="star-twinkle absolute top-[55%] left-[65%] w-0.5 h-0.5 rounded-full bg-star-soft opacity-35" style="animation-delay: 2.7s;"></span>
+    </div>
+
+    <!-- Floating Lanterns at Different Sizes & Depths -->
+    <div id="lantern-sky" class="pointer-events-none absolute inset-0 z-10 overflow-hidden" aria-hidden="true">
+
+      <!-- Far Depth (Small, Soft Glow, Low Opacity) -->
+      <div class="lantern-float-slow absolute top-[18%] left-[7%] opacity-45 blur-[0.5px]" style="animation-delay: -2s;">
+        <svg width="26" height="36" viewBox="0 0 40 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="20" cy="24" rx="16" ry="20" fill="#F5B041" fill-opacity="0.22"></ellipse>
+          <path d="M11 10C11 7 15 5 20 5C25 5 29 7 29 10L32 32C32 36 26.5 39 20 39C13.5 39 8 36 8 32L11 10Z" fill="url(#lanternGradFar1)"></path>
+          <ellipse cx="20" cy="37" rx="6" ry="2" fill="#FFD193" fill-opacity="0.8"></ellipse>
+          <defs>
+            <linearGradient id="lanternGradFar1" x1="20" y1="5" x2="20" y2="39" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#E19E30" stop-opacity="0.85"></stop>
+              <stop offset="1" stop-color="#FFD193" stop-opacity="0.95"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="lantern-float-slow absolute top-[12%] right-[14%] opacity-40 blur-[0.5px]" style="animation-delay: -5s;">
+        <svg width="22" height="30" viewBox="0 0 40 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="20" cy="24" rx="16" ry="20" fill="#F5B041" fill-opacity="0.2"></ellipse>
+          <path d="M11 10C11 7 15 5 20 5C25 5 29 7 29 10L32 32C32 36 26.5 39 20 39C13.5 39 8 36 8 32L11 10Z" fill="#E19E30" fill-opacity="0.85"></path>
+          <ellipse cx="20" cy="37" rx="5" ry="2" fill="#FFD193" fill-opacity="0.85"></ellipse>
+        </svg>
+      </div>
+
+      <div class="lantern-float-slow hidden md:block absolute top-[26%] left-[22%] opacity-50" style="animation-delay: -3.5s;">
+        <svg width="30" height="42" viewBox="0 0 40 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="20" cy="24" rx="18" ry="22" fill="#F5B041" fill-opacity="0.22"></ellipse>
+          <path d="M11 10C11 7 15 5 20 5C25 5 29 7 29 10L32 32C32 36 26.5 39 20 39C13.5 39 8 36 8 32L11 10Z" fill="#E19E30" fill-opacity="0.9"></path>
+          <ellipse cx="20" cy="37" rx="6" ry="2.2" fill="#FFD193"></ellipse>
+        </svg>
+      </div>
+
+      <div class="lantern-float-slow hidden md:block absolute top-[29%] right-[24%] opacity-45" style="animation-delay: -1.2s;">
+        <svg width="28" height="38" viewBox="0 0 40 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="20" cy="24" rx="17" ry="21" fill="#F5B041" fill-opacity="0.2"></ellipse>
+          <path d="M11 10C11 7 15 5 20 5C25 5 29 7 29 10L32 32C32 36 26.5 39 20 39C13.5 39 8 36 8 32L11 10Z" fill="#E19E30" fill-opacity="0.88"></path>
+          <ellipse cx="20" cy="37" rx="6" ry="2" fill="#FFD193"></ellipse>
+        </svg>
+      </div>
+
+      <div class="lantern-float-slow absolute top-[54%] left-[15%] opacity-45" style="animation-delay: -6.5s;">
+        <svg width="24" height="34" viewBox="0 0 40 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="20" cy="24" rx="16" ry="20" fill="#F5B041" fill-opacity="0.2"></ellipse>
+          <path d="M11 10C11 7 15 5 20 5C25 5 29 7 29 10L32 32C32 36 26.5 39 20 39C13.5 39 8 36 8 32L11 10Z" fill="#E19E30" fill-opacity="0.9"></path>
+          <ellipse cx="20" cy="37" rx="5" ry="2" fill="#FFD193"></ellipse>
+        </svg>
+      </div>
+
+      <div class="lantern-float-slow absolute top-[60%] right-[19%] opacity-50" style="animation-delay: -4.2s;">
+        <svg width="26" height="36" viewBox="0 0 40 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="20" cy="24" rx="16" ry="20" fill="#F5B041" fill-opacity="0.22"></ellipse>
+          <path d="M11 10C11 7 15 5 20 5C25 5 29 7 29 10L32 32C32 36 26.5 39 20 39C13.5 39 8 36 8 32L11 10Z" fill="#E19E30" fill-opacity="0.9"></path>
+          <ellipse cx="20" cy="37" rx="5.5" ry="2" fill="#FFD193"></ellipse>
+        </svg>
+      </div>
+
+      <!-- Mid Depth (Medium Size, Warm Glow) -->
+      <button type="button" data-wish-author="Elena, Lisbon" data-wish-text="May 2027 bring quiet mornings, brave steps, and health to everyone I love." class="pointer-events-auto lantern-float-med group absolute top-[15%] left-[6%] md:top-[34%] md:left-[10%] opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full" aria-label="Read wish lantern from Elena, Lisbon">
+        <svg width="46" height="62" viewBox="0 0 48 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_18px_rgba(245,176,65,0.45)] transition-transform duration-state-change group-hover:scale-110">
+          <ellipse cx="24" cy="30" rx="22" ry="26" fill="#F5B041" fill-opacity="0.18"></ellipse>
+          <path d="M13 13C13 9 18 6 24 6C30 6 35 9 35 13L38 40C38 44.5 31.7 48 24 48C16.3 48 10 44.5 10 40L13 13Z" fill="url(#lanternMidA)"></path>
+          <ellipse cx="24" cy="45.5" rx="8.5" ry="2.5" stroke="#694500" stroke-width="1.2" fill="#FFD193"></ellipse>
+          <ellipse class="lantern-flame" cx="24" cy="41" rx="3.2" ry="5.5" fill="#FFF8F4"></ellipse>
+          <defs>
+            <linearGradient id="lanternMidA" x1="24" y1="6" x2="24" y2="48" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#C28413"></stop>
+              <stop offset="0.6" stop-color="#F5B041"></stop>
+              <stop offset="1" stop-color="#FFD193"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </button>
+
+      <button type="button" data-wish-author="Kenji, Kyoto" data-wish-text="To new friendships across distant cities and peaceful nights under open skies." class="pointer-events-auto lantern-float-med group absolute top-[73%] right-[6%] md:top-[21%] md:right-[11%] opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full" style="animation-delay: -2.8s;" aria-label="Read wish lantern from Kenji, Kyoto">
+        <svg width="44" height="60" viewBox="0 0 48 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_18px_rgba(245,176,65,0.45)] transition-transform duration-state-change group-hover:scale-110">
+          <ellipse cx="24" cy="30" rx="22" ry="26" fill="#F5B041" fill-opacity="0.18"></ellipse>
+          <path d="M13 13C13 9 18 6 24 6C30 6 35 9 35 13L38 40C38 44.5 31.7 48 24 48C16.3 48 10 44.5 10 40L13 13Z" fill="url(#lanternMidB)"></path>
+          <ellipse cx="24" cy="45.5" rx="8.5" ry="2.5" stroke="#694500" stroke-width="1.2" fill="#FFD193"></ellipse>
+          <ellipse class="lantern-flame" cx="24" cy="41" rx="3.2" ry="5.5" fill="#FFF8F4"></ellipse>
+          <defs>
+            <linearGradient id="lanternMidB" x1="24" y1="6" x2="24" y2="48" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#C28413"></stop>
+              <stop offset="0.6" stop-color="#F5B041"></stop>
+              <stop offset="1" stop-color="#FFD193"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </button>
+
+      <button type="button" data-wish-author="Maya, Toronto" data-wish-text="Letting go of what weighed me down and welcoming 2027 with an open heart." class="pointer-events-auto lantern-float-med hidden sm:block group absolute top-[63%] left-[21%] opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full" style="animation-delay: -4.4s;" aria-label="Read wish lantern from Maya, Toronto">
+        <svg width="40" height="54" viewBox="0 0 48 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_14px_rgba(245,176,65,0.4)] transition-transform duration-state-change group-hover:scale-110">
+          <path d="M13 13C13 9 18 6 24 6C30 6 35 9 35 13L38 40C38 44.5 31.7 48 24 48C16.3 48 10 44.5 10 40L13 13Z" fill="url(#lanternMidC)"></path>
+          <ellipse cx="24" cy="45.5" rx="8.5" ry="2.5" stroke="#694500" stroke-width="1.2" fill="#FFD193"></ellipse>
+          <ellipse class="lantern-flame" cx="24" cy="41" rx="3" ry="5" fill="#FFF8F4"></ellipse>
+          <defs>
+            <linearGradient id="lanternMidC" x1="24" y1="6" x2="24" y2="48" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#C28413"></stop>
+              <stop offset="0.6" stop-color="#F5B041"></stop>
+              <stop offset="1" stop-color="#FFD193"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </button>
+
+      <!-- Foreground Depth (Larger, Crisp Paper Lanterns) -->
+      <button type="button" data-wish-author="Sora, Seoul" data-wish-text="Wishing my family gentle days, good health, and laughter around the table." class="pointer-events-auto lantern-float-slow hidden md:block group absolute top-[46%] right-[8%] opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full" style="animation-delay: -1.6s;" aria-label="Read wish lantern from Sora, Seoul">
+        <svg width="64" height="86" viewBox="0 0 64 86" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_28px_rgba(245,176,65,0.55)] transition-transform duration-state-change group-hover:scale-105">
+          <ellipse cx="32" cy="40" rx="30" ry="36" fill="#F5B041" fill-opacity="0.16"></ellipse>
+          <path d="M18 16C18 10.5 24.3 7 32 7C39.7 7 46 10.5 46 16L50 54C50 60 41.9 65 32 65C22.1 65 14 60 14 54L18 16Z" fill="url(#lanternFgA)"></path>
+          <path d="M24 8.5C24 8.5 22 36 22 63" stroke="#C28413" stroke-opacity="0.35" stroke-width="1"></path>
+          <path d="M40 8.5C40 8.5 42 36 42 63" stroke="#C28413" stroke-opacity="0.35" stroke-width="1"></path>
+          <ellipse cx="32" cy="61.5" rx="11" ry="3.2" stroke="#694500" stroke-width="1.5" fill="#FFD193"></ellipse>
+          <ellipse class="lantern-flame" cx="32" cy="55" rx="4.5" ry="7.5" fill="#FFF8F4"></ellipse>
+          <defs>
+            <linearGradient id="lanternFgA" x1="32" y1="7" x2="32" y2="65" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#D48E1F"></stop>
+              <stop offset="0.55" stop-color="#F5B041"></stop>
+              <stop offset="1" stop-color="#FFEEDC"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </button>
+
+      <button type="button" data-wish-author="Mateo, Buenos Aires" data-wish-text="Here is to finishing the book I started and traveling somewhere I have never been." class="pointer-events-auto lantern-float-slow hidden lg:block group absolute top-[62%] left-[6%] opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full" style="animation-delay: -3.2s;" aria-label="Read wish lantern from Mateo, Buenos Aires">
+        <svg width="58" height="78" viewBox="0 0 64 86" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_24px_rgba(245,176,65,0.5)] transition-transform duration-state-change group-hover:scale-105">
+          <ellipse cx="32" cy="40" rx="28" ry="34" fill="#F5B041" fill-opacity="0.16"></ellipse>
+          <path d="M18 16C18 10.5 24.3 7 32 7C39.7 7 46 10.5 46 16L50 54C50 60 41.9 65 32 65C22.1 65 14 60 14 54L18 16Z" fill="url(#lanternFgB)"></path>
+          <ellipse cx="32" cy="61.5" rx="11" ry="3.2" stroke="#694500" stroke-width="1.5" fill="#FFD193"></ellipse>
+          <ellipse class="lantern-flame" cx="32" cy="55" rx="4.2" ry="7" fill="#FFF8F4"></ellipse>
+          <defs>
+            <linearGradient id="lanternFgB" x1="32" y1="7" x2="32" y2="65" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#D48E1F"></stop>
+              <stop offset="0.55" stop-color="#F5B041"></stop>
+              <stop offset="1" stop-color="#FFEEDC"></stop>
+            </linearGradient>
+          </defs>
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-30 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-md">
+      <!-- Logo -->
+      <a href="#top" class="inline-flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full pr-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container/70 backdrop-blur-md border border-dark-outline-variant/60 shadow-[0_0_16px_rgba(245,176,65,0.3)]">
+          <svg width="18" height="22" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 6C6 3.5 8.7 2 12 2C15.3 2 18 3.5 18 6L20 20C20 22.8 16.4 25 12 25C7.6 25 4 22.8 4 20L6 6Z" fill="#F5B041"></path>
+            <ellipse cx="12" cy="23.5" rx="4.5" ry="1.4" fill="#FFD193"></ellipse>
+            <ellipse cx="12" cy="20" rx="2" ry="3.2" fill="#FFF8F4"></ellipse>
+          </svg>
+        </span>
+        <span data-design-text-token="title-md" class="font-headline text-title-lg text-dark-on-surface tracking-tight">Wish Lantern Sky</span>
+      </a>
+
+      <!-- Navigation & Sound Toggle -->
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-sm md:gap-gutter-lg">
+        <button type="button" id="nav-explore" class="hidden sm:inline-flex items-center font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full px-gutter-sm py-gutter-xs">
+          <span data-design-text-token="label-lg">Explore Wishes</span>
+        </button>
+
+        <button type="button" id="nav-my-lantern" class="hidden sm:inline-flex items-center font-label text-label-lg text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary rounded-full px-gutter-sm py-gutter-xs">
+          <span data-design-text-token="label-lg">My Lantern</span>
+        </button>
+
+        <!-- Sound Toggle (from Component Kit: button-icon) -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle ambient night sky sound" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container/60 backdrop-blur-md border border-dark-outline-variant/60 text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high/80 hover:border-dark-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+          <span id="sound-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_off</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Mobile Quick Links Row (visible only on < sm so mobile users still have Explore Wishes & My Lantern) -->
+    <div class="sm:hidden relative z-30 flex items-center justify-center gap-gutter-md px-gutter-md pb-gutter-xs">
+      <button type="button" id="nav-explore-mobile" class="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change rounded-full px-gutter-md py-gutter-xs bg-dark-surface-container/45 backdrop-blur-md border border-dark-outline-variant/40">
+        <span data-design-text-token="label-sm">Explore Wishes</span>
+      </button>
+      <button type="button" id="nav-my-lantern-mobile" class="font-label text-label-sm text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change rounded-full px-gutter-md py-gutter-xs bg-dark-surface-container/45 backdrop-blur-md border border-dark-outline-variant/40">
+        <span data-design-text-token="label-sm">My Lantern</span>
+      </button>
+    </div>
+
+    <!-- Main Hero Content -->
+    <main class="relative z-20 flex-1 flex flex-col items-center justify-center px-gutter-md md:px-gutter-xl py-gutter-xl text-center">
+      <div class="w-full max-w-2xl mx-auto flex flex-col items-center gap-gutter-lg md:gap-gutter-xl">
+
+        <!-- Headline -->
+        <div class="flex flex-col items-center gap-gutter-md">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance drop-shadow-[0_4px_24px_rgba(8,12,31,0.75)]">Send your wish into 2027</h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-md md:text-body-lg text-dark-on-surface-variant text-pretty max-w-prose">
+            Light a glowing paper lantern with your quiet hope for the new year and let it rise into the shared midnight sky.
+          </p>
+        </div>
+
+        <!-- Frosted-Glass Countdown Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" aria-label="Countdown to midnight 2027" class="w-full max-w-md rounded-xl bg-dark-surface-container/45 backdrop-blur-md border border-dark-outline-variant/60 px-gutter-lg py-gutter-lg shadow-[0_12px_40px_rgba(8,12,31,0.55)]">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant mb-gutter-md">
+            Countdown to Midnight
+          </p>
+          <div class="grid grid-cols-3 items-center gap-gutter-sm md:gap-gutter-md">
+            <div class="flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-low/50 border border-dark-outline-variant/40 py-gutter-sm px-gutter-xs">
+              <span id="cd-hours" data-design-text-token="mono-lg" class="font-mono text-mono-lg-mobile md:text-mono-lg tabular-nums text-dark-primary">17</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Hours</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-low/50 border border-dark-outline-variant/40 py-gutter-sm px-gutter-xs">
+              <span id="cd-minutes" data-design-text-token="mono-lg" class="font-mono text-mono-lg-mobile md:text-mono-lg tabular-nums text-dark-primary">19</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Minutes</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs rounded-md bg-dark-surface-container-low/50 border border-dark-outline-variant/40 py-gutter-sm px-gutter-xs">
+              <span id="cd-seconds" data-design-text-token="mono-lg" class="font-mono text-mono-lg-mobile md:text-mono-lg tabular-nums text-dark-primary">23</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Seconds</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Primary CTA + Total Wishes Counter -->
+        <div class="flex flex-col items-center gap-gutter-md">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" id="release-cta" type="button" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary-container text-dark-on-primary-container px-gutter-xl py-gutter-md font-label text-label-lg shadow-[0_0_32px_rgba(245,176,65,0.36)] transition-colors duration-state-change ease-state-change hover:bg-dark-primary hover:shadow-[0_0_44px_rgba(255,209,147,0.52)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2 focus-visible:ring-offset-sky-mid active:scale-95">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+            <span data-design-text-token="label-lg">Release a Lantern</span>
+          </button>
+
+          <!-- Small Counter Showing Total Wishes Released (from Component Kit: badge-numeric) -->
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-sm rounded-full bg-dark-surface-container/55 backdrop-blur-md border border-dark-outline-variant/60 px-gutter-md py-gutter-xs text-dark-on-surface">
+            <span class="w-2 h-2 rounded-full bg-dark-primary-container shadow-[0_0_8px_rgba(245,176,65,0.85)]" aria-hidden="true"></span>
+            <span id="wishes-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-dark-primary">14,829</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">wishes released</span>
+          </span>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Bottom Silhouette of Rolling Hills & City Skyline -->
+    <div class="pointer-events-none relative z-10 w-full mt-gutter-lg" aria-hidden="true">
+      <svg class="w-full h-28 md:h-40 block" viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Far Twilight Hills -->
+        <path d="M0 112C180 68 340 76 520 104C700 132 880 62 1100 84C1260 100 1360 92 1440 78V180H0V112Z" fill="#18153A"></path>
+        <!-- Mid Hills -->
+        <path d="M0 134C210 110 420 138 640 118C860 98 1060 130 1280 112C1360 105 1410 114 1440 120V180H0V134Z" fill="#11102B"></path>
+        <!-- City Skyline Silhouette -->
+        <path d="M0 180V148H68V134H92V148H126V124H152V116H174V148H210V138H246V148H310V128H334V112H362V128H388V148H430V136H464V148H520V118H542V96H574V118H596V148H650V132H688V148H740V122H768V104H796V122H824V148H876V134H914V148H968V114H994V92H1024V114H1052V148H1110V130H1146V148H1208V124H1236V108H1266V124H1292V148H1354V132H1392V148H1440V180H0Z" fill="#080B1D"></path>
+        <!-- Subtle Distant City Lights -->
+        <rect x="342" y="120" width="3" height="3" fill="#FFD193" fill-opacity="0.55"></rect>
+        <rect x="350" y="128" width="3" height="3" fill="#FFD193" fill-opacity="0.4"></rect>
+        <rect x="550" y="106" width="3" height="3" fill="#FFD193" fill-opacity="0.6"></rect>
+        <rect x="560" y="114" width="3" height="3" fill="#FFD193" fill-opacity="0.45"></rect>
+        <rect x="776" y="112" width="3" height="3" fill="#FFD193" fill-opacity="0.5"></rect>
+        <rect x="1002" y="102" width="3" height="3" fill="#FFD193" fill-opacity="0.65"></rect>
+        <rect x="1012" y="110" width="3" height="3" fill="#FFD193" fill-opacity="0.4"></rect>
+        <rect x="1244" y="116" width="3" height="3" fill="#FFD193" fill-opacity="0.5"></rect>
+      </svg>
+    </div>
+
+    <!-- Interactive Wish Preview Toast (Appears when clicking a floating lantern or Explore Wishes) -->
+    <div id="wish-preview" hidden class="fixed bottom-gutter-lg right-gutter-lg z-40 max-w-xs w-full">
+      <article class="rounded-xl bg-dark-surface-container/80 backdrop-blur-md border border-dark-outline-variant/70 p-gutter-md shadow-[0_12px_40px_rgba(8,12,31,0.7)] flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span id="wish-preview-author" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">Elena, Lisbon</span>
+          <button type="button" id="wish-preview-close" aria-label="Close wish preview" class="text-dark-on-surface-variant hover:text-dark-on-surface rounded-full p-1">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="wish-preview-text" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty"></p>
+      </article>
+    </div>
+
+    <!-- Release a Lantern Modal -->
+    <div id="release-modal" hidden role="dialog" aria-modal="true" aria-labelledby="release-modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-sky-zenith/75 backdrop-blur-sm">
+      <article class="w-full max-w-md rounded-xl bg-dark-surface-container/90 backdrop-blur-md border border-dark-outline-variant/70 p-gutter-lg shadow-[0_20px_60px_rgba(8,12,31,0.85)] flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div>
+            <h2 id="release-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Light Your 2027 Lantern</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Write a wish to send into the midnight sky.</p>
+          </div>
+          <button type="button" id="modal-close" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container-high/70 text-dark-on-surface-variant hover:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form id="wish-form" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs text-left">
+            <label for="wish-input" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Your Wish for 2027</label>
+            <textarea id="wish-input" rows="3" required maxlength="180" placeholder="May 2027 bring calm mornings and..." class="w-full rounded-md bg-dark-surface-container-low/80 border border-dark-outline-variant/70 px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary"></textarea>
+          </div>
+          <div class="flex flex-col gap-gutter-xs text-left">
+            <label for="author-input" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Name &amp; City (optional)</label>
+            <input id="author-input" type="text" maxlength="40" placeholder="Aria, Seattle" class="w-full rounded-md bg-dark-surface-container-low/80 border border-dark-outline-variant/70 px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary">
+          </div>
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+            <button type="button" id="modal-cancel" class="rounded-full px-gutter-lg py-gutter-sm font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary-container text-dark-on-primary-container px-gutter-xl py-gutter-sm font-label text-label-lg shadow-[0_0_24px_rgba(245,176,65,0.35)] hover:bg-dark-primary">
+              <span data-design-text-token="label-lg">Light &amp; Release</span>
+            </button>
+          </div>
+        </form>
+      </article>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Live Countdown to New Year 2027
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+
+      function updateCountdown() {
+        const now = new Date();
+        const target = new Date(2027, 0, 1, 0, 0, 0);
+        let diff = Math.max(0, Math.floor((target.getTime() - now.getTime()) / 1000));
+        if (diff === 0) {
+          // Graceful fallback if viewed after midnight
+          diff = 5 * 3600 + 19 * 60 + 23;
+        }
+        const hrs = Math.floor(diff / 3600);
+        const mins = Math.floor((diff % 3600) / 60);
+        const secs = diff % 60;
+        hoursEl.textContent = String(hrs).padStart(2, '0');
+        minutesEl.textContent = String(mins).padStart(2, '0');
+        secondsEl.textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Ambient Sound Toggle (Web Audio soft chime)
+      const soundBtn = document.getElementById('sound-toggle');
+      const soundIcon = document.getElementById('sound-icon');
+      let soundOn = false;
+      let audioCtx = null;
+      let padOsc = null;
+      let padGain = null;
+
+      soundBtn.addEventListener('click', function () {
+        soundOn = !soundOn;
+        soundBtn.setAttribute('aria-pressed', String(soundOn));
+        soundIcon.textContent = soundOn ? 'volume_up' : 'volume_off';
+
+        try {
+          if (soundOn) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx && !audioCtx) {
+              audioCtx = new Ctx();
+            }
+            if (audioCtx) {
+              if (audioCtx.state === 'suspended') audioCtx.resume();
+              padOsc = audioCtx.createOscillator();
+              padGain = audioCtx.createGain();
+              padOsc.type = 'sine';
+              padOsc.frequency.setValueAtTime(220, audioCtx.currentTime);
+              padGain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+              padOsc.connect(padGain);
+              padGain.connect(audioCtx.destination);
+              padOsc.start();
+            }
+          } else if (padOsc) {
+            padOsc.stop();
+            padOsc.disconnect();
+            padOsc = null;
+          }
+        } catch (e) {
+          // Ignore audio context errors in restricted environments
+        }
+      });
+
+      // Wish Preview Logic
+      const previewEl = document.getElementById('wish-preview');
+      const previewAuthor = document.getElementById('wish-preview-author');
+      const previewText = document.getElementById('wish-preview-text');
+      const previewClose = document.getElementById('wish-preview-close');
+      let myWish = null;
+
+      function showWish(author, text) {
+        previewAuthor.textContent = author;
+        previewText.textContent = '"' + text + '"';
+        previewEl.hidden = false;
+      }
+
+      previewClose.addEventListener('click', function () {
+        previewEl.hidden = true;
+      });
+
+      document.querySelectorAll('[data-wish-text]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          showWish(btn.getAttribute('data-wish-author'), btn.getAttribute('data-wish-text'));
+        });
+      });
+
+      function handleExplore() {
+        const wishes = document.querySelectorAll('[data-wish-text]');
+        if (wishes.length) {
+          const pick = wishes[Math.floor(Math.random() * wishes.length)];
+          showWish(pick.getAttribute('data-wish-author'), pick.getAttribute('data-wish-text'));
+        }
+      }
+
+      function handleMyLantern() {
+        if (myWish) {
+          showWish(myWish.author, myWish.text);
+        } else {
+          openModal();
+        }
+      }
+
+      document.getElementById('nav-explore').addEventListener('click', handleExplore);
+      document.getElementById('nav-explore-mobile').addEventListener('click', handleExplore);
+      document.getElementById('nav-my-lantern').addEventListener('click', handleMyLantern);
+      document.getElementById('nav-my-lantern-mobile').addEventListener('click', handleMyLantern);
+
+      // Release Modal & Launching a New Lantern
+      const modal = document.getElementById('release-modal');
+      const releaseCta = document.getElementById('release-cta');
+      const modalClose = document.getElementById('modal-close');
+      const modalCancel = document.getElementById('modal-cancel');
+      const wishForm = document.getElementById('wish-form');
+      const wishInput = document.getElementById('wish-input');
+      const authorInput = document.getElementById('author-input');
+      const countEl = document.getElementById('wishes-count');
+      const sky = document.getElementById('lantern-sky');
+      let wishesCount = 14829;
+
+      function openModal() {
+        modal.hidden = false;
+        wishInput.focus();
+      }
+      function closeModal() {
+        modal.hidden = true;
+      }
+
+      releaseCta.addEventListener('click', openModal);
+      modalClose.addEventListener('click', closeModal);
+      modalCancel.addEventListener('click', closeModal);
+
+      wishForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const text = wishInput.value.trim();
+        if (!text) return;
+        const author = authorInput.value.trim() || 'Your 2027 Lantern';
+        myWish = { author: author, text: text };
+        wishesCount += 1;
+        countEl.textContent = wishesCount.toLocaleString('en-US');
+
+        // Spawn rising lantern in the sky
+        const el = document.createElement('div');
+        el.className = 'lantern-rising absolute bottom-20 left-1/2 -translate-x-1/2';
+        el.innerHTML = '<svg width="56" height="76" viewBox="0 0 64 86" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_28px_rgba(255,209,147,0.75)]"><path d="M18 16C18 10.5 24.3 7 32 7C39.7 7 46 10.5 46 16L50 54C50 60 41.9 65 32 65C22.1 65 14 60 14 54L18 16Z" fill="#F5B041"/><ellipse cx="32" cy="61.5" rx="11" ry="3.2" fill="#FFD193"/><ellipse cx="32" cy="55" rx="4.5" ry="7.5" fill="#FFF8F4"/></svg>';
+        sky.appendChild(el);
+        setTimeout(function () { el.remove(); }, 18500);
+
+        wishForm.reset();
+        closeModal();
+        showWish(author, text);
+      });
+    })();
+  </script>
+
+
+</body></html>

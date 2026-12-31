@@ -1,0 +1,560 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Lantern — Wish Lantern Sky</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-zenith': '#080C1F',
+        'sky-mid': '#14193D',
+        'sky-horizon': '#2A1F52',
+        'lantern-gold': '#FFD193',
+        'lantern-amber': '#F5B041',
+        'lantern-ember': '#E19E30',
+        'star-soft': '#E8E6FF',
+        'light-primary': '#815500',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F5B041',
+        'light-on-primary-container': '#291800',
+        'light-secondary': '#76592F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED6A1',
+        'light-on-secondary-container': '#291800',
+        'light-tertiary': '#00658F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C8E6FF',
+        'light-on-tertiary-container': '#001E2E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FFF8F4',
+        'light-on-background': '#201B13',
+        'light-surface': '#FFF8F4',
+        'light-surface-container-low': '#FEF2E5',
+        'light-surface-container': '#F9ECDF',
+        'light-surface-container-high': '#F3E6D9',
+        'light-on-surface': '#201B13',
+        'light-on-surface-variant': '#514535',
+        'light-outline': '#837563',
+        'light-outline-variant': '#D5C4AF',
+        'dark-primary': '#FFD193',
+        'dark-on-primary': '#442B00',
+        'dark-primary-container': '#F5B041',
+        'dark-on-primary-container': '#291800',
+        'dark-secondary': '#E7C08D',
+        'dark-on-secondary': '#432C05',
+        'dark-secondary-container': '#3B2B4E',
+        'dark-on-secondary-container': '#F2E0CA',
+        'dark-tertiary': '#B2DEFF',
+        'dark-on-tertiary': '#00344C',
+        'dark-tertiary-container': '#1D3659',
+        'dark-on-tertiary-container': '#C8E6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#0A0E24',
+        'dark-on-background': '#F4F1FA',
+        'dark-surface': '#0D122B',
+        'dark-surface-dim': '#080C1F',
+        'dark-surface-bright': '#2A2556',
+        'dark-surface-container-lowest': '#080C1F',
+        'dark-surface-container-low': '#131736',
+        'dark-surface-container': '#1A1E44',
+        'dark-surface-container-high': '#232554',
+        'dark-surface-container-highest': '#2E2B63',
+        'dark-on-surface': '#F4F1FA',
+        'dark-on-surface-variant': '#C7C3DE',
+        'dark-outline': '#8E8AA8',
+        'dark-outline-variant': '#3B3766',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '72px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['36px', { lineHeight: '42px', letterSpacing: '1px', fontWeight: '500' }],
+        'mono-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'lantern-drift': '18000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'lantern-drift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'lantern-drift': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      50% { opacity: 0.9; transform: scale(1.15); }
+    }
+
+    @keyframes floatPreview {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-14px) rotate(1deg); }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { opacity: 0.85; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    @keyframes releaseUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-280px) scale(0.6); opacity: 0; }
+    }
+
+    .star-twinkle { animation: twinkle 5s ease-in-out infinite; }
+    .lantern-preview-float { animation: floatPreview 6.5s ease-in-out infinite; }
+    .lantern-flame {
+      animation: flameFlicker 2.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .lantern-released-anim { animation: releaseUp 2.2s cubic-bezier(0.2, 0, 0, 1) forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .star-twinkle, .lantern-preview-float, .lantern-flame, .lantern-released-anim {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-sky-zenith text-dark-on-surface font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div class="relative min-h-[1024px] w-full overflow-hidden bg-gradient-to-b from-sky-zenith via-sky-mid to-sky-horizon flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Soft Starfield -->
+    <div class="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+      <span class="star-twinkle absolute top-[7%] left-[10%] w-1 h-1 rounded-full bg-star-soft opacity-70" style="animation-delay: 0.3s;"></span>
+      <span class="star-twinkle absolute top-[15%] left-[32%] w-0.5 h-0.5 rounded-full bg-star-soft opacity-50" style="animation-delay: 1.5s;"></span>
+      <span class="star-twinkle absolute top-[9%] left-[58%] w-1 h-1 rounded-full bg-lantern-gold opacity-60" style="animation-delay: 2.4s;"></span>
+      <span class="star-twinkle absolute top-[13%] left-[82%] w-1.5 h-1.5 rounded-full bg-star-soft opacity-70" style="animation-delay: 0.8s;"></span>
+      <span class="star-twinkle absolute top-[28%] left-[16%] w-0.5 h-0.5 rounded-full bg-star-soft opacity-45" style="animation-delay: 2.1s;"></span>
+      <span class="star-twinkle absolute top-[34%] left-[91%] w-1 h-1 rounded-full bg-star-soft opacity-55" style="animation-delay: 3.3s;"></span>
+      <span class="star-twinkle absolute top-[48%] left-[6%] w-1 h-1 rounded-full bg-lantern-gold opacity-40" style="animation-delay: 1.2s;"></span>
+      <span class="star-twinkle absolute top-[62%] left-[86%] w-0.5 h-0.5 rounded-full bg-star-soft opacity-45" style="animation-delay: 2.9s;"></span>
+    </div>
+
+    <!-- Contextual Task Flow Header -->
+    <header class="relative z-30 w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-xl pt-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-md">
+      <a href="../home/WishLanternSkyHome.html" class="inline-flex items-center gap-gutter-sm rounded-full bg-dark-surface-container/55 backdrop-blur-md border border-dark-outline-variant/60 px-gutter-md py-gutter-xs text-dark-on-surface-variant hover:text-dark-primary hover:border-dark-primary/50 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Sky</span>
+      </a>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" id="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle ambient night sky sound" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container/60 backdrop-blur-md border border-dark-outline-variant/60 text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-dark-surface-container-high/80 hover:border-dark-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+        <span id="sound-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_off</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-20 flex-1 w-full max-w-6xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col justify-center gap-gutter-xl">
+
+      <!-- Page Heading -->
+      <div class="text-center max-w-2xl mx-auto flex flex-col items-center gap-gutter-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance">Create Your Lantern</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+          Write your wish for 2027, choose a lantern glow and silhouette, and watch it come to life before releasing it.
+        </p>
+      </div>
+
+      <!-- Two-Column Composer & Live Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-stretch">
+
+        <!-- Left Column: Frosted-Glass Customization Form -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 rounded-xl bg-dark-surface-container/50 backdrop-blur-md border border-dark-outline-variant/60 p-gutter-lg md:p-gutter-xl shadow-[0_12px_40px_rgba(8,12,31,0.55)] flex flex-col justify-between gap-gutter-lg">
+          <form id="create-lantern-form" class="flex flex-col gap-gutter-lg">
+
+            <!-- 1. Wish Text Box (120 characters) -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <label for="wish-text" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">
+                  Your 2027 Wish
+                </label>
+                <span id="char-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-dark-on-surface-variant">
+                  0 / 120
+                </span>
+              </div>
+              <textarea id="wish-text" rows="3" maxlength="120" required placeholder="May 2027 bring calm mornings, good health, and quiet joy..." class="w-full rounded-md bg-dark-surface-container-low/75 border border-dark-outline-variant/70 px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary resize-none"></textarea>
+            </div>
+
+            <!-- 2. Lantern Colour Choices -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Lantern Colour</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm" role="radiogroup" aria-label="Lantern colour">
+                <button type="button" data-color-choice="amber" data-color-label="Warm Amber" aria-checked="true" role="radio" class="color-choice flex items-center gap-gutter-sm rounded-full bg-dark-surface-container-high/80 border-2 border-dark-primary px-gutter-md py-gutter-xs text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                  <span class="w-4 h-4 rounded-full bg-lantern-amber shrink-0 shadow-[0_0_10px_rgba(245,176,65,0.75)]" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Amber</span>
+                </button>
+
+                <button type="button" data-color-choice="gold" data-color-label="Champagne Gold" aria-checked="false" role="radio" class="color-choice flex items-center gap-gutter-sm rounded-full bg-dark-surface-container-low/60 border border-dark-outline-variant/60 px-gutter-md py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                  <span class="w-4 h-4 rounded-full bg-lantern-gold shrink-0" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Gold</span>
+                </button>
+
+                <button type="button" data-color-choice="ember" data-color-label="Sunset Ember" aria-checked="false" role="radio" class="color-choice flex items-center gap-gutter-sm rounded-full bg-dark-surface-container-low/60 border border-dark-outline-variant/60 px-gutter-md py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                  <span class="w-4 h-4 rounded-full bg-lantern-ember shrink-0" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Ember</span>
+                </button>
+
+                <button type="button" data-color-choice="starlight" data-color-label="Starlight Blue" aria-checked="false" role="radio" class="color-choice flex items-center gap-gutter-sm rounded-full bg-dark-surface-container-low/60 border border-dark-outline-variant/60 px-gutter-md py-gutter-xs text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                  <span class="w-4 h-4 rounded-full bg-dark-tertiary shrink-0" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Starlight</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Lantern Shape Choices -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Lantern Shape</span>
+              <div class="grid grid-cols-3 gap-gutter-sm" role="radiogroup" aria-label="Lantern shape">
+                <button type="button" data-shape-choice="classic" aria-checked="true" role="radio" class="shape-choice flex flex-col items-center justify-center gap-gutter-xs rounded-md bg-dark-surface-container-high/80 border-2 border-dark-primary py-gutter-sm px-gutter-sm text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                  <svg width="24" height="30" viewBox="0 0 24 30" fill="none" aria-hidden="true">
+                    <path d="M6 6C6 3.5 8.7 2 12 2C15.3 2 18 3.5 18 6L20 21C20 23.5 16.4 25 12 25C7.6 25 4 23.5 4 21L6 6Z" stroke="currentColor" stroke-width="1.6"></path>
+                  </svg>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Classic</span>
+                </button>
+
+                <button type="button" data-shape-choice="round" aria-checked="false" role="radio" class="shape-choice flex flex-col items-center justify-center gap-gutter-xs rounded-md bg-dark-surface-container-low/60 border border-dark-outline-variant/60 py-gutter-sm px-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                  <svg width="24" height="30" viewBox="0 0 24 30" fill="none" aria-hidden="true">
+                    <ellipse cx="12" cy="14" rx="8.5" ry="10" stroke="currentColor" stroke-width="1.6"></ellipse>
+                  </svg>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Round</span>
+                </button>
+
+                <button type="button" data-shape-choice="lotus" aria-checked="false" role="radio" class="shape-choice flex flex-col items-center justify-center gap-gutter-xs rounded-md bg-dark-surface-container-low/60 border border-dark-outline-variant/60 py-gutter-sm px-gutter-sm text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                  <svg width="24" height="30" viewBox="0 0 24 30" fill="none" aria-hidden="true">
+                    <path d="M12 2L19 9L17 23C17 24.5 14.8 26 12 26C9.2 26 7 24.5 7 23L5 9L12 2Z" stroke="currentColor" stroke-width="1.6"></path>
+                  </svg>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Lotus</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Optional Name & Anonymous Toggle -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-end">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="author-name" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">
+                  Name (optional)
+                </label>
+                <input id="author-name" type="text" maxlength="32" placeholder="Aria, Seattle" class="w-full rounded-md bg-dark-surface-container-low/75 border border-dark-outline-variant/70 px-gutter-md py-gutter-sm font-body text-body-md text-dark-on-surface placeholder:text-dark-outline focus:border-dark-primary focus:ring-1 focus:ring-dark-primary disabled:opacity-45">
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-md rounded-md bg-dark-surface-container-low/55 border border-dark-outline-variant/50 px-gutter-md py-gutter-sm">
+                <span id="anon-label" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">
+                  Release anonymously
+                </span>
+                <button id="anon-toggle" type="button" role="switch" aria-checked="false" aria-labelledby="anon-label" class="relative inline-flex items-center w-11 h-6 rounded-full bg-dark-surface-container-highest border border-dark-outline-variant transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary">
+                  <span id="anon-knob" class="inline-block w-4 h-4 rounded-full bg-dark-on-surface-variant translate-x-1 transition-transform duration-state-change"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 5. Release Button -->
+            <div class="pt-gutter-xs flex items-center justify-end">
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" id="release-btn" type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm rounded-full bg-dark-primary-container text-dark-on-primary-container px-gutter-xl py-gutter-md font-label text-label-lg shadow-[0_0_32px_rgba(245,176,65,0.36)] transition-colors duration-state-change ease-state-change hover:bg-dark-primary hover:shadow-[0_0_44px_rgba(255,209,147,0.52)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2 focus-visible:ring-offset-dark-surface-container active:scale-95">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+                <span data-design-text-token="label-lg">Release</span>
+              </button>
+            </div>
+
+          </form>
+        </article>
+
+        <!-- Right Column: Live Lantern Preview Stage -->
+        <aside aria-label="Live lantern preview" class="lg:col-span-5 rounded-xl bg-dark-surface-container/35 backdrop-blur-md border border-dark-outline-variant/60 p-gutter-lg md:p-gutter-xl shadow-[0_12px_40px_rgba(8,12,31,0.55)] flex flex-col items-center justify-between text-center gap-gutter-lg min-h-[380px]">
+          <div class="w-full flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">
+              Live Preview
+            </span>
+            <span id="preview-meta" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">
+              Warm Amber · Classic
+            </span>
+          </div>
+
+          <!-- Floating Lantern SVG Preview -->
+          <div id="preview-lantern-wrap" class="lantern-preview-float relative flex items-center justify-center py-gutter-md">
+            <svg id="preview-svg" width="144" height="190" viewBox="0 0 144 190" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-[0_0_38px_rgba(245,176,65,0.5)]">
+              <ellipse id="preview-aura" cx="72" cy="88" rx="64" ry="74" fill="#F5B041" fill-opacity="0.22"></ellipse>
+              <!-- Classic Shape -->
+              <path id="shape-classic" d="M40 34C40 22 54.3 15 72 15C89.7 15 104 22 104 34L112 122C112 135 94.1 146 72 146C49.9 146 32 135 32 122L40 34Z" fill="url(#previewGrad)"></path>
+              <!-- Round Shape -->
+              <ellipse id="shape-round" hidden cx="72" cy="82" rx="48" ry="60" fill="url(#previewGrad)"></ellipse>
+              <!-- Lotus Shape -->
+              <path id="shape-lotus" hidden d="M72 12L114 48L102 128C102 139 88.6 146 72 146C55.4 146 42 139 42 128L30 48L72 12Z" fill="url(#previewGrad)"></path>
+
+              <!-- Rim & Flame -->
+              <ellipse cx="72" cy="140" rx="24" ry="6.5" stroke="#694500" stroke-width="2" fill="#FFD193"></ellipse>
+              <ellipse class="lantern-flame" cx="72" cy="126" rx="8.5" ry="15" fill="#FFF8F4"></ellipse>
+
+              <defs>
+                <linearGradient id="previewGrad" x1="72" y1="15" x2="72" y2="146" gradientUnits="userSpaceOnUse">
+                  <stop id="grad-top" stop-color="#C28413"></stop>
+                  <stop id="grad-mid" offset="0.55" stop-color="#F5B041"></stop>
+                  <stop id="grad-bot" offset="1" stop-color="#FFEEDC"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Live Wish Text & Signature Preview -->
+          <div class="w-full rounded-lg bg-dark-surface-container-low/55 border border-dark-outline-variant/40 px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+            <p id="preview-wish" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty">
+              &#34;Your 2027 wish will glow here...&#34;
+            </p>
+            <span id="preview-author" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">
+              — Waiting for your light
+            </span>
+          </div>
+
+          <!-- Released Confirmation Banner (shown after clicking Release) -->
+          <div id="release-success" hidden class="w-full rounded-lg bg-dark-secondary-container/70 border border-dark-primary/50 px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-secondary-container">
+              Your lantern is rising into 2027.
+            </span>
+            <button type="button" id="reset-btn" class="font-label text-label-sm text-dark-primary underline underline-offset-4">
+              <span data-design-text-token="label-sm">Make another</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Bottom Silhouette of Rolling Hills & City Skyline -->
+    <div class="pointer-events-none relative z-10 w-full mt-gutter-md" aria-hidden="true">
+      <svg class="w-full h-24 md:h-32 block" viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 98C180 58 340 66 520 92C700 118 880 52 1100 72C1260 88 1360 80 1440 68V160H0V98Z" fill="#18153A"></path>
+        <path d="M0 118C210 96 420 122 640 104C860 86 1060 116 1280 98C1360 92 1410 100 1440 106V160H0V118Z" fill="#11102B"></path>
+        <path d="M0 160V132H72V120H98V132H136V110H162V102H184V132H224V124H260V132H324V114H348V98H376V114H402V132H448V122H482V132H538V106H560V86H592V106H614V132H670V118H708V132H760V108H788V92H816V108H844V132H896V120H934V132H988V102H1014V82H1044V102H1072V132H1130V116H1166V132H1228V110H1256V96H1286V110H1312V132H1374V118H1412V132H1440V160H0Z" fill="#080B1D"></path>
+        <rect x="356" y="106" width="3" height="3" fill="#FFD193" fill-opacity="0.55"></rect>
+        <rect x="568" y="96" width="3" height="3" fill="#FFD193" fill-opacity="0.6"></rect>
+        <rect x="796" y="100" width="3" height="3" fill="#FFD193" fill-opacity="0.5"></rect>
+        <rect x="1022" y="92" width="3" height="3" fill="#FFD193" fill-opacity="0.65"></rect>
+        <rect x="1264" y="104" width="3" height="3" fill="#FFD193" fill-opacity="0.5"></rect>
+      </svg>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const wishInput = document.getElementById('wish-text');
+      const charCounter = document.getElementById('char-counter');
+      const authorInput = document.getElementById('author-name');
+      const anonToggle = document.getElementById('anon-toggle');
+      const anonKnob = document.getElementById('anon-knob');
+      const previewWish = document.getElementById('preview-wish');
+      const previewAuthor = document.getElementById('preview-author');
+      const previewMeta = document.getElementById('preview-meta');
+      const previewWrap = document.getElementById('preview-lantern-wrap');
+      const previewSvg = document.getElementById('preview-svg');
+      const previewAura = document.getElementById('preview-aura');
+      const gradTop = document.getElementById('grad-top');
+      const gradMid = document.getElementById('grad-mid');
+      const gradBot = document.getElementById('grad-bot');
+      const form = document.getElementById('create-lantern-form');
+      const releaseSuccess = document.getElementById('release-success');
+      const resetBtn = document.getElementById('reset-btn');
+
+      let currentColor = 'amber';
+      let currentColorLabel = 'Warm Amber';
+      let currentShape = 'classic';
+      let currentShapeLabel = 'Classic';
+      let isAnon = false;
+
+      const palettes = {
+        amber: { top: '#C28413', mid: '#F5B041', bot: '#FFEEDC', aura: '#F5B041' },
+        gold: { top: '#AD8B5C', mid: '#FFD193', bot: '#FFFBFF', aura: '#FFD193' },
+        ember: { top: '#93000A', mid: '#E19E30', bot: '#FFD193', aura: '#E19E30' },
+        starlight: { top: '#004C6D', mid: '#56B4EC', bot: '#E5F2FF', aura: '#B2DEFF' }
+      };
+
+      function updateMeta() {
+        previewMeta.textContent = currentColorLabel + ' · ' + currentShapeLabel;
+      }
+
+      function updateSignature() {
+        if (isAnon) {
+          previewAuthor.textContent = '— Anonymous';
+        } else {
+          const val = authorInput.value.trim();
+          previewAuthor.textContent = val ? '— ' + val : '— Waiting for your light';
+        }
+      }
+
+      wishInput.addEventListener('input', function () {
+        const len = wishInput.value.length;
+        charCounter.textContent = len + ' / 120';
+        const trimmed = wishInput.value.trim();
+        previewWish.textContent = trimmed ? '"' + trimmed + '"' : '"Your 2027 wish will glow here..."';
+      });
+
+      authorInput.addEventListener('input', updateSignature);
+
+      anonToggle.addEventListener('click', function () {
+        isAnon = !isAnon;
+        anonToggle.setAttribute('aria-checked', String(isAnon));
+        if (isAnon) {
+          anonToggle.classList.remove('bg-dark-surface-container-highest', 'border-dark-outline-variant');
+          anonToggle.classList.add('bg-dark-primary-container', 'border-dark-primary');
+          anonKnob.classList.remove('translate-x-1', 'bg-dark-on-surface-variant');
+          anonKnob.classList.add('translate-x-6', 'bg-dark-on-primary-container');
+          authorInput.disabled = true;
+        } else {
+          anonToggle.classList.add('bg-dark-surface-container-highest', 'border-dark-outline-variant');
+          anonToggle.classList.remove('bg-dark-primary-container', 'border-dark-primary');
+          anonKnob.classList.add('translate-x-1', 'bg-dark-on-surface-variant');
+          anonKnob.classList.remove('translate-x-6', 'bg-dark-on-primary-container');
+          authorInput.disabled = false;
+        }
+        updateSignature();
+      });
+
+      document.querySelectorAll('.color-choice').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.color-choice').forEach(function (b) {
+            b.setAttribute('aria-checked', 'false');
+            b.classList.remove('bg-dark-surface-container-high/80', 'border-2', 'border-dark-primary', 'text-dark-on-surface');
+            b.classList.add('bg-dark-surface-container-low/60', 'border', 'border-dark-outline-variant/60', 'text-dark-on-surface-variant');
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.classList.add('bg-dark-surface-container-high/80', 'border-2', 'border-dark-primary', 'text-dark-on-surface');
+          btn.classList.remove('bg-dark-surface-container-low/60', 'border', 'border-dark-outline-variant/60', 'text-dark-on-surface-variant');
+
+          currentColor = btn.getAttribute('data-color-choice');
+          currentColorLabel = btn.getAttribute('data-color-label');
+          const p = palettes[currentColor];
+          gradTop.setAttribute('stop-color', p.top);
+          gradMid.setAttribute('stop-color', p.mid);
+          gradBot.setAttribute('stop-color', p.bot);
+          previewAura.setAttribute('fill', p.aura);
+          updateMeta();
+        });
+      });
+
+      document.querySelectorAll('.shape-choice').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.shape-choice').forEach(function (b) {
+            b.setAttribute('aria-checked', 'false');
+            b.classList.remove('bg-dark-surface-container-high/80', 'border-2', 'border-dark-primary', 'text-dark-on-surface');
+            b.classList.add('bg-dark-surface-container-low/60', 'border', 'border-dark-outline-variant/60', 'text-dark-on-surface-variant');
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.classList.add('bg-dark-surface-container-high/80', 'border-2', 'border-dark-primary', 'text-dark-on-surface');
+          btn.classList.remove('bg-dark-surface-container-low/60', 'border', 'border-dark-outline-variant/60', 'text-dark-on-surface-variant');
+
+          currentShape = btn.getAttribute('data-shape-choice');
+          currentShapeLabel = currentShape.charAt(0).toUpperCase() + currentShape.slice(1);
+          document.getElementById('shape-classic').hidden = currentShape !== 'classic';
+          document.getElementById('shape-round').hidden = currentShape !== 'round';
+          document.getElementById('shape-lotus').hidden = currentShape !== 'lotus';
+          updateMeta();
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        previewWrap.classList.remove('lantern-preview-float');
+        previewWrap.classList.add('lantern-released-anim');
+        releaseSuccess.hidden = false;
+      });
+
+      resetBtn.addEventListener('click', function () {
+        previewWrap.classList.remove('lantern-released-anim');
+        previewWrap.classList.add('lantern-preview-float');
+        releaseSuccess.hidden = true;
+        form.reset();
+        charCounter.textContent = '0 / 120';
+        previewWish.textContent = '"Your 2027 wish will glow here..."';
+        authorInput.disabled = false;
+        isAnon = false;
+        anonToggle.setAttribute('aria-checked', 'false');
+        anonToggle.classList.add('bg-dark-surface-container-highest', 'border-dark-outline-variant');
+        anonToggle.classList.remove('bg-dark-primary-container', 'border-dark-primary');
+        anonKnob.classList.add('translate-x-1', 'bg-dark-on-surface-variant');
+        anonKnob.classList.remove('translate-x-6', 'bg-dark-on-primary-container');
+        updateSignature();
+      });
+
+      // Sound toggle
+      const soundBtn = document.getElementById('sound-toggle');
+      const soundIcon = document.getElementById('sound-icon');
+      let soundOn = false;
+      soundBtn.addEventListener('click', function () {
+        soundOn = !soundOn;
+        soundBtn.setAttribute('aria-pressed', String(soundOn));
+        soundIcon.textContent = soundOn ? 'volume_up' : 'volume_off';
+      });
+    })();
+  </script>
+
+
+</body></html>

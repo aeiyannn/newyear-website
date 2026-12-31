@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Wishes — Wish Lantern Sky</title>
+  <meta name="description" content="Read wishes glowing in the 2027 midnight sky and send love to the people who shared them.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="sky-shell">
+
+    <!-- Soft Starfield -->
+    <div class="starfield" aria-hidden="true">
+      <span class="star" style="top:8%;left:14%;width:4px;height:4px;opacity:.7;--delay:.2s"></span>
+      <span class="star" style="top:14%;left:34%;width:2px;height:2px;opacity:.5;--delay:1.4s"></span>
+      <span class="star star--gold" style="top:7%;left:56%;width:4px;height:4px;opacity:.6;--delay:2.1s"></span>
+      <span class="star" style="top:12%;left:78%;width:6px;height:6px;opacity:.75;--delay:.7s"></span>
+      <span class="star" style="top:26%;left:8%;width:2px;height:2px;opacity:.45;--delay:1.8s"></span>
+      <span class="star" style="top:32%;left:91%;width:4px;height:4px;opacity:.55;--delay:3.1s"></span>
+      <span class="star star--gold" style="top:48%;left:12%;width:4px;height:4px;opacity:.4;--delay:.9s"></span>
+      <span class="star" style="top:58%;left:86%;width:2px;height:2px;opacity:.45;--delay:2.6s"></span>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg width="18" height="22" viewBox="0 0 24 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 6C6 3.5 8.7 2 12 2C15.3 2 18 3.5 18 6L20 20C20 22.8 16.4 25 12 25C7.6 25 4 22.8 4 20L6 6Z" fill="#F5B041"/>
+            <ellipse cx="12" cy="23.5" rx="4.5" ry="1.4" fill="#FFD193"/>
+            <ellipse cx="12" cy="20" rx="2" ry="3.2" fill="#FFF8F4"/>
+          </svg>
+        </span>
+        <span>Wish Lantern Sky</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="primary-nav">
+        <a href="explore.html" class="nav-link" aria-current="page">Explore Wishes</a>
+        <a href="create.html" class="nav-link">My Lantern</a>
+        <button id="sound-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Toggle ambient night sky sound">
+          <svg class="icon icon--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+          <svg class="icon icon--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Mobile Quick Links -->
+    <nav aria-label="Mobile navigation" class="mobile-nav">
+      <a href="explore.html" class="nav-link" aria-current="page">Explore Wishes</a>
+      <a href="create.html" class="nav-link">My Lantern</a>
+    </nav>
+
+    <!-- Clickable Floating Lanterns Sky Layer -->
+    <div id="sky-lanterns" class="sky-layer"></div>
+
+    <!-- Main Center Stage -->
+    <main class="main explore-main">
+      <div class="heading-block">
+        <h1 class="display-md">Explore Wishes</h1>
+        <div class="filter-tabs" role="tablist" aria-label="Wish categories">
+          <button type="button" role="tab" aria-selected="true" data-filter="All" class="filter-pill">All</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Health" class="filter-pill">Health</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Family" class="filter-pill">Family</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Career" class="filter-pill">Career</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="Peace" class="filter-pill">Peace</button>
+        </div>
+      </div>
+
+      <article class="glass-card wish-card" aria-live="polite">
+        <header class="wish-card-header">
+          <span id="card-category" class="category-badge">Peace</span>
+          <span class="muted-label">Glowing in the 2027 sky</span>
+        </header>
+        <blockquote>
+          <p id="card-wish" class="wish-quote">"May 2027 bring quiet mornings, unhurried conversations, and peace in every corner of the world."</p>
+        </blockquote>
+        <div class="wish-card-footer">
+          <span id="card-author" class="wish-signature">&mdash; Elena, Lisbon</span>
+          <button type="button" id="send-love-btn" class="btn btn--sm" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+            <span>Send Love</span>
+            <span id="love-count" class="mono-sm">48</span>
+          </button>
+        </div>
+      </article>
+
+      <div class="explore-tools">
+        <button type="button" id="prev-wish" class="filter-pill">&larr; Previous lantern</button>
+        <p class="hint">Click any glowing lantern in the sky to read its wish</p>
+        <button type="button" id="next-wish" class="filter-pill">Next lantern &rarr;</button>
+      </div>
+    </main>
+
+    <!-- Bottom Silhouette of Rolling Hills & City Skyline -->
+    <div class="skyline" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 98C180 58 340 66 520 92C700 118 880 52 1100 72C1260 88 1360 80 1440 68V160H0V98Z" fill="#18153A"/>
+        <path d="M0 118C210 96 420 122 640 104C860 86 1060 116 1280 98C1360 92 1410 100 1440 106V160H0V118Z" fill="#11102B"/>
+        <path d="M0 160V132H72V120H98V132H136V110H162V102H184V132H224V124H260V132H324V114H348V98H376V114H402V132H448V122H482V132H538V106H560V86H592V106H614V132H670V118H708V132H760V108H788V92H816V108H844V132H896V120H934V132H988V102H1014V82H1044V102H1072V132H1130V116H1166V132H1228V110H1256V96H1286V110H1312V132H1374V118H1412V132H1440V160H0Z" fill="#080B1D"/>
+        <rect x="356" y="106" width="3" height="3" fill="#FFD193" fill-opacity="0.55"/>
+        <rect x="568" y="96" width="3" height="3" fill="#FFD193" fill-opacity="0.6"/>
+        <rect x="796" y="100" width="3" height="3" fill="#FFD193" fill-opacity="0.5"/>
+        <rect x="1022" y="92" width="3" height="3" fill="#FFD193" fill-opacity="0.65"/>
+        <rect x="1264" y="104" width="3" height="3" fill="#FFD193" fill-opacity="0.5"/>
+      </svg>
+    </div>
+
+  </div>
+  <script src="./assets/js/site.js"></script>
+  <script src="./assets/js/explore.js"></script>
+</body>
+</html>

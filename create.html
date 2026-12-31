@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Lantern — Wish Lantern Sky</title>
+  <meta name="description" content="Write your wish for 2027, choose a lantern glow and silhouette, and release it into the shared midnight sky.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="sky-shell">
+
+    <!-- Soft Starfield -->
+    <div class="starfield" aria-hidden="true">
+      <span class="star" style="top:7%;left:10%;width:4px;height:4px;opacity:.7;--delay:.3s"></span>
+      <span class="star" style="top:15%;left:32%;width:2px;height:2px;opacity:.5;--delay:1.5s"></span>
+      <span class="star star--gold" style="top:9%;left:58%;width:4px;height:4px;opacity:.6;--delay:2.4s"></span>
+      <span class="star" style="top:13%;left:82%;width:6px;height:6px;opacity:.7;--delay:.8s"></span>
+      <span class="star" style="top:28%;left:16%;width:2px;height:2px;opacity:.45;--delay:2.1s"></span>
+      <span class="star" style="top:34%;left:91%;width:4px;height:4px;opacity:.55;--delay:3.3s"></span>
+      <span class="star star--gold" style="top:48%;left:6%;width:4px;height:4px;opacity:.4;--delay:1.2s"></span>
+      <span class="star" style="top:62%;left:86%;width:2px;height:2px;opacity:.45;--delay:2.9s"></span>
+    </div>
+
+    <!-- Contextual Task Flow Header -->
+    <header class="site-header">
+      <a href="index.html" class="back-link">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Back to Sky</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="primary-nav">
+        <a href="explore.html" class="nav-link">Explore Wishes</a>
+        <button id="sound-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Toggle ambient night sky sound">
+          <svg class="icon icon--off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
+          <svg class="icon icon--on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Mobile Quick Links -->
+    <nav aria-label="Mobile navigation" class="mobile-nav">
+      <a href="explore.html" class="nav-link">Explore Wishes</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main create-main">
+      <div class="heading-block">
+        <h1 class="display-md">Create Your Lantern</h1>
+        <p class="body-lg">Write your wish for 2027, choose a lantern glow and silhouette, and watch it come to life before releasing it.</p>
+      </div>
+
+      <div class="composer-grid">
+        <!-- Left Column: Frosted-Glass Customization Form -->
+        <article class="glass-card composer-card">
+          <form id="create-lantern-form" class="form-stack">
+
+            <!-- 1. Wish Text -->
+            <div class="form-field">
+              <div class="field-header">
+                <label for="wish-text" class="field-title">Your 2027 Wish</label>
+                <span id="char-counter" class="mono-sm">0 / 120</span>
+              </div>
+              <textarea id="wish-text" rows="3" maxlength="120" required placeholder="May 2027 bring calm mornings, good health, and quiet joy..."></textarea>
+            </div>
+
+            <!-- 2. Lantern Colour -->
+            <div>
+              <span class="choice-group-title" id="color-group-label">Lantern Colour</span>
+              <div class="choice-grid-4" role="radiogroup" aria-labelledby="color-group-label">
+                <button type="button" data-color-choice="amber" data-color-label="Warm Amber" aria-checked="true" role="radio" class="choice">
+                  <span class="swatch" style="--swatch:#F5B041" aria-hidden="true"></span><span>Amber</span>
+                </button>
+                <button type="button" data-color-choice="gold" data-color-label="Champagne Gold" aria-checked="false" role="radio" class="choice">
+                  <span class="swatch" style="--swatch:#FFD193" aria-hidden="true"></span><span>Gold</span>
+                </button>
+                <button type="button" data-color-choice="ember" data-color-label="Sunset Ember" aria-checked="false" role="radio" class="choice">
+                  <span class="swatch" style="--swatch:#E19E30" aria-hidden="true"></span><span>Ember</span>
+                </button>
+                <button type="button" data-color-choice="starlight" data-color-label="Starlight Blue" aria-checked="false" role="radio" class="choice">
+                  <span class="swatch" style="--swatch:#B2DEFF" aria-hidden="true"></span><span>Starlight</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Lantern Shape -->
+            <div>
+              <span class="choice-group-title" id="shape-group-label">Lantern Shape</span>
+              <div class="choice-grid-3" role="radiogroup" aria-labelledby="shape-group-label">
+                <button type="button" data-shape-choice="classic" aria-checked="true" role="radio" class="choice choice--shape">
+                  <svg class="icon" viewBox="0 0 24 30" aria-hidden="true"><path d="M6 6C6 3.5 8.7 2 12 2C15.3 2 18 3.5 18 6L20 21C20 23.5 16.4 25 12 25C7.6 25 4 23.5 4 21L6 6Z"/></svg>
+                  <span>Classic</span>
+                </button>
+                <button type="button" data-shape-choice="round" aria-checked="false" role="radio" class="choice choice--shape">
+                  <svg class="icon" viewBox="0 0 24 30" aria-hidden="true"><ellipse cx="12" cy="14" rx="8.5" ry="10"/></svg>
+                  <span>Round</span>
+                </button>
+                <button type="button" data-shape-choice="lotus" aria-checked="false" role="radio" class="choice choice--shape">
+                  <svg class="icon" viewBox="0 0 24 30" aria-hidden="true"><path d="M12 2L19 9L17 23C17 24.5 14.8 26 12 26C9.2 26 7 24.5 7 23L5 9L12 2Z"/></svg>
+                  <span>Lotus</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Wish Category -->
+            <div>
+              <span class="choice-group-title" id="category-group-label">Wish Category</span>
+              <div class="choice-grid-4" role="radiogroup" aria-labelledby="category-group-label">
+                <button type="button" data-category-choice="Peace" aria-checked="true" role="radio" class="choice">Peace</button>
+                <button type="button" data-category-choice="Family" aria-checked="false" role="radio" class="choice">Family</button>
+                <button type="button" data-category-choice="Health" aria-checked="false" role="radio" class="choice">Health</button>
+                <button type="button" data-category-choice="Career" aria-checked="false" role="radio" class="choice">Career</button>
+              </div>
+            </div>
+
+            <!-- 5. Optional Name & Anonymous Toggle -->
+            <div class="meta-row">
+              <div class="form-field">
+                <label for="author-name" class="field-label">Name (optional)</label>
+                <input id="author-name" type="text" maxlength="32" placeholder="Aria, Seattle">
+              </div>
+              <div class="switch-row">
+                <span id="anon-label" class="label-sm">Release anonymously</span>
+                <button id="anon-toggle" type="button" role="switch" aria-checked="false" aria-labelledby="anon-label" class="switch">
+                  <span id="anon-knob" class="switch-knob" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 6. Release Button -->
+            <div style="display:flex;align-items:center;justify-content:flex-end;padding-top:var(--gutter-xs)">
+              <button id="release-btn" type="submit" class="btn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                <span>Release</span>
+              </button>
+            </div>
+          </form>
+        </article>
+
+        <!-- Right Column: Live Lantern Preview Stage -->
+        <aside aria-label="Live lantern preview" class="glass-card preview-stage">
+          <div class="preview-stage-head">
+            <span class="eyebrow">Live Preview</span>
+            <span id="preview-meta" class="preview-meta">Warm Amber · Classic</span>
+          </div>
+
+          <div id="preview-lantern-wrap" class="lantern-preview-float">
+            <svg id="preview-svg" width="160" height="210" viewBox="0 0 144 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="previewAura" cx="50%" cy="50%" r="50%">
+                  <stop id="aura-inner" offset="0%" stop-color="#F5B041" stop-opacity="0.42"/>
+                  <stop id="aura-outer" offset="100%" stop-color="#F5B041" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="previewGrad" x1="72" y1="15" x2="72" y2="146" gradientUnits="userSpaceOnUse">
+                  <stop id="grad-top" offset="0%" stop-color="#C28413"/>
+                  <stop id="grad-mid" offset="0.55" stop-color="#F5B041"/>
+                  <stop id="grad-bot" offset="100%" stop-color="#FFEEDC"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="72" cy="88" rx="70" ry="82" fill="url(#previewAura)"/>
+              <path id="shape-classic" d="M40 34C40 22 54.3 15 72 15C89.7 15 104 22 104 34L112 122C112 135 94.1 146 72 146C49.9 146 32 135 32 122L40 34Z" fill="url(#previewGrad)"/>
+              <ellipse id="shape-round" hidden cx="72" cy="82" rx="48" ry="60" fill="url(#previewGrad)"/>
+              <path id="shape-lotus" hidden d="M72 12L114 48L102 128C102 139 88.6 146 72 146C55.4 146 42 139 42 128L30 48L72 12Z" fill="url(#previewGrad)"/>
+              <path id="preview-ribs" d="M54 20C54 20 49 80 49 140M90 20C90 20 95 80 95 140" stroke="#694500" stroke-opacity="0.28" stroke-width="1.6" fill="none"/>
+              <ellipse id="preview-rim" cx="72" cy="140" rx="24" ry="6.5" stroke="#694500" stroke-width="2" fill="#FFD193"/>
+              <ellipse class="lantern-flame" cx="72" cy="126" rx="8.5" ry="15" fill="#FFF8F4"/>
+            </svg>
+          </div>
+
+          <div class="preview-quote-box">
+            <p id="preview-wish" class="preview-quote">"Your 2027 wish will glow here..."</p>
+            <span id="preview-author" class="preview-signature">&mdash; Waiting for your light</span>
+          </div>
+
+          <div id="release-success" class="success-banner" hidden>
+            <span>Your lantern is rising into 2027.</span>
+            <div class="success-actions">
+              <a id="see-wish-link" href="explore.html" class="text-link">See it in the sky &rarr;</a>
+              <button type="button" id="reset-btn" class="link-button">Make another</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Bottom Silhouette of Rolling Hills & City Skyline -->
+    <div class="skyline" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 98C180 58 340 66 520 92C700 118 880 52 1100 72C1260 88 1360 80 1440 68V160H0V98Z" fill="#18153A"/>
+        <path d="M0 118C210 96 420 122 640 104C860 86 1060 116 1280 98C1360 92 1410 100 1440 106V160H0V118Z" fill="#11102B"/>
+        <path d="M0 160V132H72V120H98V132H136V110H162V102H184V132H224V124H260V132H324V114H348V98H376V114H402V132H448V122H482V132H538V106H560V86H592V106H614V132H670V118H708V132H760V108H788V92H816V108H844V132H896V120H934V132H988V102H1014V82H1044V102H1072V132H1130V116H1166V132H1228V110H1256V96H1286V110H1312V132H1374V118H1412V132H1440V160H0Z" fill="#080B1D"/>
+        <rect x="356" y="106" width="3" height="3" fill="#FFD193" fill-opacity="0.55"/>
+        <rect x="568" y="96" width="3" height="3" fill="#FFD193" fill-opacity="0.6"/>
+        <rect x="796" y="100" width="3" height="3" fill="#FFD193" fill-opacity="0.5"/>
+        <rect x="1022" y="92" width="3" height="3" fill="#FFD193" fill-opacity="0.65"/>
+        <rect x="1264" y="104" width="3" height="3" fill="#FFD193" fill-opacity="0.5"/>
+      </svg>
+    </div>
+
+  </div>
+  <script src="./assets/js/site.js"></script>
+  <script src="./assets/js/create.js"></script>
+</body>
+</html>
